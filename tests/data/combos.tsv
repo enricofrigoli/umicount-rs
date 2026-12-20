@@ -1,0 +1,7 @@
+# name	umicount options (the GTF, BAMs, output directory and log are added)
+pipeline	--mm_count_primary --UMI_correct --stranded umi --combine_unspliced
+split_yes	--stranded yes --UMI_correct --mm_count_primary
+reverse_nodedup_mapq	--stranded reverse --no_dedup --min_read_mapQ 3
+loose_correction	--stranded no --combine_unspliced --mm_count_primary --hamming_threshold 2 --count_ratio_threshold 3
+defaults	
+skip_multi_primary	--mm_count_primary --multiple_primary_action skip --combine_unspliced --UMI_correct

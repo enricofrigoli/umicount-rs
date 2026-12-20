@@ -1,0 +1,3 @@
+[INFO] cellA.bam: 1578 reads, 373 uncounted reads (23.64%), 297 UE-reads (18.82%), 39 UI-reads (2.47%), 237 RE-reads (15.02%), 106 RI-reads (6.72%), 526 D-reads (33.33%)
+[INFO] cellB.bam: 1614 reads, 439 uncounted reads (27.20%), 279 UE-reads (17.29%), 41 UI-reads (2.54%), 228 RE-reads (14.13%), 96 RI-reads (5.95%), 531 D-reads (32.90%)
+[INFO] cellC.bam: 1570 reads, 375 uncounted reads (23.89%), 267 UE-reads (17.01%), 41 UI-reads (2.61%), 222 RE-reads (14.14%), 107 RI-reads (6.82%), 558 D-reads (35.54%)

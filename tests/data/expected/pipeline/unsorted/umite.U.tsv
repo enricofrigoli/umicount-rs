@@ -1,0 +1,4 @@
+samples	_unmapped	_multimapping	_no_feature	_ambiguous	G01	G02	G03	G04	G05	G06	G07	G08	G09	G10	G11	G12	G13	G14
+cellB.bam	21	8	44	31	38	24	12	47	14	25	22	17	8	10	28	31	23	13
+cellA.bam	16	7	44	29	42	17	17	46	17	20	22	13	9	18	25	26	8	15
+cellC.bam	17	6	44	23	42	10	16	44	17	20	26	13	5	6	32	28	17	7

@@ -1,0 +1,3 @@
+[INFO] cellA.bam: 1578 reads, 363 uncounted reads (23.00%), 270 U-reads (17.11%), 349 R-reads (22.12%), 596 D-reads (37.77%), 81 counts in corrected UMIs 
+[INFO] cellB.bam: 1614 reads, 428 uncounted reads (26.52%), 280 U-reads (17.35%), 325 R-reads (20.14%), 581 D-reads (36.00%), 59 counts in corrected UMIs 
+[INFO] cellC.bam: 1570 reads, 363 uncounted reads (23.12%), 253 U-reads (16.11%), 334 R-reads (21.27%), 620 D-reads (39.49%), 70 counts in corrected UMIs 

@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# umite commit the expected outputs in tests/data/expected were made with
+env:
+  UMITE_REF: ce8fc4b8fa66dc3d44bb5d7452415d150277f2a7
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - run: cargo clippy --release --all-targets -- -D warnings
+      - run: cargo test --release
+
+  # the expected outputs must still be what Python umite writes
+  umite-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "umite @ git+https://github.com/enricofrigoli/umite.git@${UMITE_REF}"
+      - run: scripts/umite_reference.sh "$RUNNER_TEMP/expected"
+      - run: diff -r tests/data/expected "$RUNNER_TEMP/expected"
+
+  # the install route the pipeline uses: pip builds the binary
+  pip-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - run: umicount-rs --version
+      - run: |
+          mkdir out
+          umicount-rs --mm_count_primary --UMI_correct --stranded umi --combine_unspliced \
+            -g tests/data/annotation.gtf -d out -f tests/data/unsorted/*.bam
+          python3 scripts/compare_tables.py tests/data/expected/pipeline/sorted/umite.U.tsv out/umite.U.tsv

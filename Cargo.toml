@@ -1,0 +1,20 @@
+[package]
+name = "umicount-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "GPL-3.0-or-later"
+description = "Rust port of umite's umicount: UMI and read counting for Smart-seq3 BAMs"
+repository = "https://github.com/enricofrigoli/umicount-rs"
+publish = false
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4.5", features = ["derive"] }
+indexmap = "2.7"
+noodles-bgzf = { version = "0.55.0", features = ["libdeflate"] }
+rustc-hash = "2.1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

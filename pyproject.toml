@@ -1,0 +1,17 @@
+# pip builds the Rust binary with maturin (needs a Rust toolchain and a C
+# compiler) and installs it as the `umicount-rs` command.
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "umicount-rs"
+description = "Rust port of umite's umicount: UMI and read counting for Smart-seq3 BAMs"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+requires-python = ">=3.8"
+dynamic = ["version"]
+
+[tool.maturin]
+bindings = "bin"
+strip = true

@@ -43,7 +43,8 @@ def main():
     if only_a or only_b:
         print(f"samples only in reference: {len(only_a)} {only_a[:5]}; only in candidate: {len(only_b)} {only_b[:5]}")
         problems += 1
-    cols = [c for c in ha if c in set(hb)]
+    in_b = set(hb)
+    cols = [c for c in ha if c in in_b]
     values = diff = 0
     worst = []
     for s in sorted(set(ra) & set(rb)):

@@ -29,12 +29,15 @@ dependencies:
   - git
   - rust>=1.85
   - c-compiler
+  # link against glibc 2.17 so the binary runs on older cluster systems too
+  - sysroot_linux-64=2.17
   - pip:
       - umicount-rs @ git+ssh://git@github.com/enricofrigoli/umicount-rs.git@<commit>
 ```
 
 The repository is private: the machine building the environment needs an SSH
-key registered with GitHub. Building takes about two minutes. For development,
+key registered with GitHub. Building takes under a minute. Without the sysroot
+pin, conda-forge's newest sysroot makes the binary require glibc 2.34 or later. For development,
 `cargo build --release` puts the binary in `target/release/umicount-rs`.
 
 ## Usage

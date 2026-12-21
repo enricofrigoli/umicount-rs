@@ -35,9 +35,7 @@ dependencies:
       - umicount-rs @ git+https://github.com/enricofrigoli/umicount-rs.git@<commit>
 ```
 
-The repository is private, so git on the machine building the environment needs
-GitHub credentials, for example from `gh auth login` followed by
-`gh auth setup-git`. Building takes under a minute. Without the sysroot pin,
+Building takes under a minute. Without the sysroot pin,
 conda-forge's newest sysroot makes the binary require glibc 2.34 or later.
 
 For development, `cargo build --release` puts the binary in
